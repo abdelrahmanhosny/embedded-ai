@@ -1,0 +1,29 @@
+name: demo-app
+base: core24
+version: '0.1'
+summary: Embedding AI Chat Client
+description: |
+  Blueprint for going from services-based AI to embedded AI.
+
+grade: stable
+confinement: strict
+
+plugs:
+  # Consume an inference snap's status.json
+  inference-snap-status:
+    interface: content
+    target: $SNAP_DATA/inference-snap
+    default-provider: gemma3
+
+parts:
+  src:
+    source: .
+    plugin: python
+    python-packages:
+      - openai==2.3.0
+
+apps:
+  demo-app:
+    command: bin/chat
+    plugs:
+      - network
